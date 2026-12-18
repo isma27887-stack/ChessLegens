@@ -1,0 +1,690 @@
+/* СБРОС */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+body {
+    background: #ffffff;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ШАПКА */
+.header {
+    background: linear-gradient(135deg, #FF8C00, #FFA500);
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+}
+.header h1 {
+    color: #1a1a1a;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* НАВИГАЦИЯ */
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.nav-btn {
+    background: linear-gradient(135deg, #FF69B4, #FFB6C1);
+    color: #1a1a1a;
+    border: 2px solid #FF1493;
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(255, 105, 180, 0.4);
+}
+.nav-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 15px rgba(255, 20, 147, 0.6);
+    background: linear-gradient(135deg, #FF1493, #FF69B4);
+}
+.nav-btn.active {
+    background: linear-gradient(135deg, #C71585, #FF1493);
+    color: #fff;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+.main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+.section.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.section h2 {
+    text-align: center;
+    color: #FF8C00;
+    font-size: 2em;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #8A2BE2;
+    padding-bottom: 10px;
+}
+
+/* КАРТОЧКИ */
+.card {
+    background: #ffffff;
+    border-left: 5px solid #FF8C00;
+    border-right: 5px solid #8A2BE2;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(255, 140, 0, 0.3);
+}
+.card-header {
+    background: linear-gradient(90deg, #FF8C00, #8A2BE2);
+    color: #fff;
+    padding: 15px 20px;
+    font-size: 1.4em;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+.card-body {
+    padding: 20px;
+    line-height: 1.7;
+}
+.card-body p { margin-bottom: 10px; color: #1a1a1a; }
+.card-body ul { margin-left: 25px; margin-bottom: 10px; }
+.card-body li { margin-bottom: 5px; }
+
+.creator-card {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 3px solid #8A2BE2;
+}
+.tiktok { margin-top: 20px; font-size: 1.3em; }
+.tiktok a {
+    color: #FF1493;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+.tiktok a:hover { color: #8A2BE2; text-decoration: underline; }
+
+/* ФУТЕР */
+.footer {
+    background: linear-gradient(135deg, #6A0DAD, #8A2BE2);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    box-shadow: 0 -4px 15px rgba(138, 43, 226, 0.3);
+}
+
+@media (max-width: 600px) {
+    .header h1 { font-size: 1.6em; }
+    .nav-btn { padding: 10px 15px; font-size: 0.9em; }
+    .section h2 { font-size: 1.5em; }
+    .card-header { font-size: 1.1em; }
+}
+
+/* =======================================================
+   КНОПКА МУЗЫКИ C418
+   ======================================================= */
+#music-toggle-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #4CAF50, #8BC34A);
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+    z-index: 1000;
+    transition: transform 0.3s ease, background 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulseMusic 2.5s infinite;
+}
+@keyframes pulseMusic {
+    0%, 100% { box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5); }
+    50% { box-shadow: 0 6px 30px rgba(139, 195, 74, 0.9); }
+}
+#music-toggle-btn:hover { transform: scale(1.12) rotate(-10deg); }
+#music-toggle-btn.playing {
+    background: linear-gradient(135deg, #8BC34A, #4CAF50);
+    animation: pulseMusic 1.5s infinite, spinMusic 4s linear infinite;
+}
+@keyframes spinMusic {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+#music-toggle-btn.playing:hover {
+    animation-play-state: paused;
+    transform: scale(1.12);
+}
+#music-player-container {
+    position: fixed;
+    bottom: -200px;
+    right: -200px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =======================================================
+   КНОПКА "ИГРАТЬ ОНЛАЙН"
+   ======================================================= */
+#online-btn {
+    position: fixed;
+    bottom: 110px;
+    left: 30px;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #00C9FF, #92FE9D);
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 201, 255, 0.5);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulseOnline 2.5s infinite;
+}
+@keyframes pulseOnline {
+    0%, 100% { box-shadow: 0 6px 20px rgba(0, 201, 255, 0.5); }
+    50% { box-shadow: 0 6px 30px rgba(146, 254, 157, 0.9); }
+}
+#online-btn:hover {
+    transform: scale(1.12) rotate(-15deg);
+}
+
+/* Модальное окно онлайн-подбора */
+.online-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 20, 40, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.online-modal.visible { opacity: 1; visibility: visible; }
+.online-modal.hidden { display: none; }
+
+.online-modal-content {
+    background: linear-gradient(145deg, #0a1929, #1a2942);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 201, 255, 0.4);
+    max-width: 500px;
+    width: 92%;
+    text-align: center;
+    border: 2px solid #00C9FF;
+    position: relative;
+}
+
+.online-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #00C9FF;
+    padding-bottom: 10px;
+}
+.online-header h3 {
+    margin: 0;
+    color: #92FE9D;
+    font-size: 1.4em;
+    text-shadow: 0 0 10px rgba(146, 254, 157, 0.5);
+}
+#online-close {
+    background: #FF1493;
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+#online-close:hover { transform: rotate(90deg); }
+
+.online-screen { display: none; }
+.online-screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+/* Анимация радара */
+.search-animation {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+}
+.radar {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 100%; height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(0, 201, 255, 0.6) 60deg, transparent 90deg);
+    animation: radarSpin 2s linear infinite;
+}
+@keyframes radarSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.radar-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(0, 201, 255, 0.4);
+    border-radius: 50%;
+    animation: ringPulse 2s ease-out infinite;
+}
+.ring-1 { width: 60px; height: 60px; animation-delay: 0s; }
+.ring-2 { width: 120px; height: 120px; animation-delay: 0.5s; }
+.ring-3 { width: 180px; height: 180px; animation-delay: 1s; }
+@keyframes ringPulse {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.search-status {
+    color: #92FE9D;
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(146, 254, 157, 0.5);
+}
+.player-nick {
+    color: #fff;
+    font-size: 1.6em;
+    font-weight: bold;
+    margin: 10px 0 5px;
+    min-height: 1.6em;
+    transition: opacity 0.2s;
+}
+.player-elo {
+    color: #00C9FF;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    min-height: 1.1em;
+}
+.online-players-count {
+    color: #aaa;
+    font-size: 0.95em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.dot-online {
+    width: 10px; height: 10px;
+    background: #92FE9D;
+    border-radius: 50%;
+    animation: dotBlink 1.5s infinite;
+}
+@keyframes dotBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.btn-cancel {
+    background: transparent;
+    color: #FF6B6B;
+    border: 2px solid #FF6B6B;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-cancel:hover {
+    background: #FF6B6B;
+    color: #fff;
+}
+
+/* Экран "Найден соперник" */
+.found-title {
+    color: #92FE9D;
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(146, 254, 157, 0.8);
+    animation: foundPulse 0.8s ease infinite alternate;
+}
+@keyframes foundPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+.versus-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 20px 0;
+}
+.player-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #00C9FF;
+    border-radius: 15px;
+    padding: 15px;
+    width: 130px;
+    transition: all 0.3s;
+}
+.player-card.you { border-color: #92FE9D; }
+.player-card.enemy { border-color: #FF6B6B; }
+.player-avatar {
+    font-size: 3em;
+    margin-bottom: 5px;
+}
+.player-card.you .player-avatar { color: #fff; text-shadow: 0 0 10px #92FE9D; }
+.player-card.enemy .player-avatar { color: #fff; text-shadow: 0 0 10px #FF6B6B; }
+.player-name {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1em;
+    margin-bottom: 5px;
+}
+.player-rating {
+    color: #00C9FF;
+    font-size: 0.9em;
+}
+.vs {
+    color: #FFD700;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    animation: vsFlash 1s ease infinite alternate;
+}
+@keyframes vsFlash {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.2); opacity: 1; }
+}
+
+.countdown {
+    color: #fff;
+    font-size: 1.3em;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* =======================================================
+   МИНИ-ШАХМАТЫ
+   ======================================================= */
+#chess-toggle-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #FF8C00, #8A2BE2);
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    font-size: 32px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(138, 43, 226, 0.5);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulseBtn 2.5s infinite;
+}
+@keyframes pulseBtn {
+    0%, 100% { box-shadow: 0 6px 20px rgba(138, 43, 226, 0.5); }
+    50% { box-shadow: 0 6px 30px rgba(255, 140, 0, 0.8); }
+}
+#chess-toggle-btn:hover { transform: scale(1.12) rotate(10deg); }
+
+.chess-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.chess-modal.visible { opacity: 1; visibility: visible; }
+.chess-modal.hidden { display: none; }
+
+.modal-content {
+    background: linear-gradient(145deg, #fff, #f4f4f4);
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    max-width: 480px;
+    width: 92%;
+    text-align: center;
+    position: relative;
+    border: 3px solid #8A2BE2;
+    transition: all 0.4s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #FF8C00;
+    padding-bottom: 10px;
+}
+.modal-header h3 {
+    margin: 0;
+    color: #8A2BE2;
+    font-size: 1.4em;
+}
+#close-modal {
+    background: #FF1493;
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+#close-modal:hover { transform: rotate(90deg); background: #C71585; }
+
+.chess-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+.chess-controls button,
+.chess-controls select {
+    padding: 8px 14px;
+    border: 2px solid #8A2BE2;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a1a1a;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+.chess-controls button:hover,
+.chess-controls select:hover {
+    background: #8A2BE2;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+#chess-board-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#chess-board {
+    width: 320px;
+    height: 320px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    border: 4px solid #1a1a1a;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    user-select: none;
+    background: #1a1a1a;
+    gap: 1px;
+}
+
+.chess-modal.fullscreen { background: rgba(10, 10, 10, 0.92); }
+.chess-modal.fullscreen .modal-content {
+    max-width: 95vw;
+    width: auto;
+    padding: 30px;
+    background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+    border-color: #FF8C00;
+}
+.chess-modal.fullscreen .modal-header h3 { color: #FF8C00; }
+.chess-modal.fullscreen #chess-board {
+    width: min(80vmin, 700px);
+    height: min(80vmin, 700px);
+}
+.chess-modal.fullscreen .square { font-size: 7vmin; }
+.chess-modal.fullscreen #turn-indicator,
+.chess-modal.fullscreen .game-info { color: #fff; }
+
+.square {
+    width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.3em;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s ease;
+}
+.white-square { background-color: #f0d9b5; }
+.black-square { background-color: #b58863; }
+
+.square.selected {
+    background-color: #ffeb3b !important;
+    box-shadow: inset 0 0 10px rgba(255, 140, 0, 0.8);
+}
+.square.last-move { background-color: #cdd26a !important; }
+.square.valid-move::after {
+    content: '';
+    position: absolute;
+    width: 32%; height: 32%;
+    background: radial-gradient(circle, rgba(0, 150, 0, 0.7), rgba(0, 100, 0, 0.4));
+    border-radius: 50%;
+    pointer-events: none;
+}
+.square.valid-capture::after {
+    content: '';
+    position: absolute;
+    width: 90%; height: 90%;
+    border: 4px solid rgba(200, 0, 0, 0.7);
+    border-radius: 50%;
+    background: transparent;
+    pointer-events: none;
+}
+
+.piece {
+    cursor: grab;
+    transition: transform 0.15s ease;
+    z-index: 10;
+    line-height: 1;
+}
+.piece.white-piece {
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 0 4px #000, 0 1px 2px rgba(0,0,0,0.8);
+}
+.piece.black-piece {
+    color: #1a1a1a;
+    text-shadow: 0 0 1px #fff;
+}
+.piece:active { cursor: grabbing; transform: scale(1.25); }
+
+#turn-indicator {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #1a1a1a;
+    font-size: 1.1em;
+    padding: 6px 16px;
+    background: #f0d9b5;
+    border-radius: 20px;
+    border: 2px solid #8A2BE2;
+}
+
+.game-info {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #8A2BE2;
+    font-style: italic;
+    min-height: 20px;
+}
+
+@media (max-width: 600px) {
+    #chess-toggle-btn,
+    #music-toggle-btn,
+    #online-btn {
+        width: 54px;
+        height: 54px;
+        font-size: 24px;
+    }
+    #chess-toggle-btn { bottom: 20px; right: 20px; }
+    #music-toggle-btn { bottom: 20px; left: 20px; }
+    #online-btn { bottom: 90px; left: 20px; }
+    #chess-board {
+        width: 92vw; height: 92vw;
+        max-width: 360px; max-height: 360px;
+    }
+    .square { font-size: 2em; }
+    .chess-controls button,
+    .chess-controls select {
+        font-size: 0.8em;
+        padding: 6px 10px;
+    }
+    .player-card { width: 110px; padding: 10px; }
+    .player-avatar { font-size: 2.5em; }
+    .vs { font-size: 1.5em; }
+}
